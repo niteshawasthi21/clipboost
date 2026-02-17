@@ -36,72 +36,9 @@ body {
     padding: 0 20px;
 }
 
-// Navigation
-.navbar {
-    background: rgba(15, 23, 42, 0.8);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid $border-color;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 1rem 0;
-    transition: all $transition-speed ease;
-
-    .container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .navbar-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-    }
-
-    .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        color: $light-text;
-        font-size: 1.5rem;
-        font-weight: 700;
-        transition: all $transition-speed ease;
-
-        .logo-icon {
-            font-size: 1.8rem;
-        }
-
-        &:hover {
-            color: $primary-color;
-            transform: translateY(-2px);
-        }
-    }
-
-    .nav-menu {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-    }
-
-    .nav-link {
-        color: $muted-text;
-        text-decoration: none;
-        font-weight: 500;
-        transition: all $transition-speed ease;
-
-        &:hover {
-            color: $primary-color;
-        }
-    }
-}
-
 // Buttons
 .btn-primary,
 .btn-secondary,
-.btn-nav-primary,
 .btn-block {
     border: none;
     padding: 12px 28px;
@@ -223,6 +160,62 @@ body {
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
+    }
+
+    .glow-text {
+        position: relative;
+        animation: textGlow 3s ease-in-out infinite;
+
+        &::before {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, $primary-color, $secondary-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+    }
+
+    .typing-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        margin-left: 4px;
+        background: linear-gradient(135deg, $primary-color, $secondary-color);
+        animation: cursorBlink 1.06s steps(1) infinite;
+        border-radius: 1px;
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.6), 0 0 20px rgba(236, 72, 153, 0.4);
+    }
+
+    @keyframes cursorBlink {
+        0%, 49% {
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.8), 0 0 20px rgba(236, 72, 153, 0.6);
+        }
+        50%, 100% {
+            opacity: 0;
+            box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+        }
+    }
+
+    @keyframes textGlow {
+        0%, 100% {
+            text-shadow: 
+                0 0 5px rgba(99, 102, 241, 0.3),
+                0 0 10px rgba(99, 102, 241, 0.2),
+                0 0 15px rgba(236, 72, 153, 0.1);
+        }
+        50% {
+            text-shadow: 
+                0 0 10px rgba(99, 102, 241, 0.6),
+                0 0 20px rgba(99, 102, 241, 0.4),
+                0 0 30px rgba(236, 72, 153, 0.3);
+        }
     }
 
     .hero-subtitle {

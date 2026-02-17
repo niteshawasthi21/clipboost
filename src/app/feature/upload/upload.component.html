@@ -1,0 +1,94 @@
+<div class="upload-wrapper d-flex align-items-center justify-content-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <!-- =========================
+             STEP 1: UPLOAD
+        ========================== -->
+                <div *ngIf="currentStep === 'upload'">
+
+                    <div class="card upload-card border-0 shadow-lg rounded-4">
+                        <div class="card-body p-4 text-center">
+
+                            <h2 class="fw-bold mb-2">Upload Your Video</h2>
+                            <p class="text-muted mb-4">
+                                Convert long videos into viral-ready shorts — directly in your browser.
+                            </p>
+
+                            <!-- Badges -->
+                            <div class="mb-4">
+                                <span class="badge bg-light text-dark px-3 py-2 rounded-pill">
+                                    Max Size: 300MB
+                                </span>
+                                <span class="badge bg-light text-dark px-3 py-2 rounded-pill ms-2">
+                                    MP4, MOV, WEBM
+                                </span>
+                                <span class="badge bg-light text-dark px-3 py-2 rounded-pill ms-2">
+                                    100% Browser Processing
+                                </span>
+                            </div>
+
+                            <!-- Drag & Drop -->
+                            <div class="upload-area rounded-4 p-5 mb-4" [class.dragging]="isDragging"
+                                (click)="fileInput.click()" (dragover)="onDragOver($event)" (dragleave)="onDragLeave()"
+                                (drop)="onDrop($event)">
+
+                                <div *ngIf="!selectedFile">
+                                    <i class="bi bi-cloud-arrow-up display-4 text-primary"></i>
+                                    <p class="fw-semibold mt-3 mb-1">
+                                        Drag & Drop your video here
+                                    </p>
+                                    <small class="text-muted">or click to browse</small>
+                                </div>
+
+                                <div *ngIf="selectedFile">
+                                    <i class="bi bi-check-circle-fill display-5 text-success"></i>
+                                    <p class="fw-semibold mt-3 mb-1 text-truncate">
+                                        {{ selectedFile.name }}
+                                    </p>
+                                    <small class="text-muted">
+                                        {{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <input type="file" accept="video/*" #fileInput class="d-none"
+                                (change)="onFileSelected($event)" />
+
+                            <div *ngIf="errorMessage" class="alert alert-danger py-2">
+                                {{ errorMessage }}
+                            </div>
+
+                            <button class="btn btn-primary px-4 py-2 rounded-pill" [disabled]="!selectedFile"
+                                (click)="goToPreview()">
+                                Continue to Preview
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- =========================
+             STEP 2: PREVIEW
+        ========================== -->
+                <div *ngIf="currentStep === 'preview'" class="preview-section">
+
+                    <app-video-preview *ngIf="selectedFile" [file]="selectedFile">
+                    </app-video-preview>
+
+                    <div class="back-button-container mt-5 pt-4">
+                        <button class="btn btn-back rounded-pill" (click)="goBack()">
+                            <i class="bi bi-chevron-left"></i>
+                            Back
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

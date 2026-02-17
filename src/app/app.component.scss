@@ -1,0 +1,73 @@
+// Bootstrap variables override
+$primary: #6366f1;
+$light: #f1f5f9;
+$gray-700: #94a3b8;
+
+// Custom styles for navbar
+.navbar {
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+
+    .navbar-brand {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: $light !important;
+        transition: all 0.3s ease;
+
+        &:hover {
+            color: $primary !important;
+            transform: translateY(-2px);
+        }
+    }
+
+    .navbar-nav {
+        .nav-link {
+            color: $gray-700 !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 12px !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+
+            &:hover,
+            &.active {
+                color: $primary !important;
+                background-color: rgba(99, 102, 241, 0.1);
+            }
+        }
+    }
+
+    .btn-outline-light {
+        color: $gray-700;
+        border-color: rgba(148, 163, 184, 0.3);
+        transition: all 0.3s ease;
+
+        &:hover {
+            color: $primary;
+            border-color: $primary;
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+    }
+
+    .btn-primary {
+        background-color: $primary;
+        border-color: $primary;
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        font-weight: 600;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: darken($primary, 10%);
+            border-color: darken($primary, 10%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        .nav-link {
+            padding: 10px 16px !important;
+        }
+    }
+}

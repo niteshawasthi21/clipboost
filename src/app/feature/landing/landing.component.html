@@ -1,32 +1,17 @@
-<!-- NAVIGATION -->
-<nav class="navbar">
-    <div class="container">
-        <div class="navbar-content">
-            <a href="#" class="logo">
-                <span class="logo-icon">🎬</span>
-                <span class="logo-text">ClipBoost</span>
-            </a>
-            <div class="nav-menu">
-                <a href="#features" class="nav-link">Features</a>
-                <button class="btn-nav-primary">Start Free</button>
-            </div>
-        </div>
-    </div>
-</nav>
-
 <!-- HERO SECTION -->
 <section class="hero">
     <div class="container">
         <div class="hero-content">
             <div class="hero-badge">✨ Turn long videos into viral shorts</div>
             <h1 class="hero-title">
-                Create <span class="gradient-text">Viral Shorts</span> in Seconds
+                Create <span class="gradient-text glow-text">{{ typedText }}<span class="typing-cursor"
+                        *ngIf="isTyping"></span></span> in Seconds
             </h1>
             <p class="hero-subtitle">
                 Auto crop to 9:16 • Smart captions • Remove silence • Ready to post
             </p>
             <div class="hero-buttons">
-                <button class="btn-primary btn-lg">
+                <button class="btn-primary btn-lg" routerLink="/upload">
                     <span>🎬 Convert My Video</span>
                 </button>
             </div>

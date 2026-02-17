@@ -1,0 +1,56 @@
+<div class="preview-wrapper mt-5" *ngIf="videoUrl">
+
+  <div class="card modern-card shadow-lg">
+    <div class="card-body">
+
+      <h4 class="mb-4 fw-bold">Video Preview</h4>
+
+      <video
+        [src]="videoUrl"
+        controls
+        class="video-player mb-4">
+      </video>
+
+      <div class="row g-3 text-muted small">
+
+        <div class="col-md-4">
+          <div class="meta-box">
+            <span>Duration</span>
+            <strong>{{ metadata?.duration }} sec</strong>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="meta-box">
+            <span>Resolution</span>
+            <strong>{{ metadata?.width }} × {{ metadata?.height }}</strong>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="meta-box">
+            <span>Aspect Ratio</span>
+            <strong>{{ metadata?.aspectRatio }}</strong>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="meta-box">
+            <span>File Size</span>
+            <strong>{{ metadata?.size }}</strong>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="meta-box">
+            <span>Format</span>
+            <strong>{{ metadata?.type }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
